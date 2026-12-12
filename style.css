@@ -1,0 +1,654 @@
+:root {
+  --ink: #7a2a50;
+  --rose-deep: #c4245e;
+  --rose: #ff4f8b;
+  --rose-soft: #ffb3d0;
+  --glass: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 64px 20px 56px;
+  overflow: hidden;
+  font-family: 'Prompt', system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, #fff6fa 0%, #ffe1ee 45%, #ffc4dc 100%);
+}
+
+button {
+  font: inherit;
+}
+
+/* ===== พื้นหลังเบลอ ===== */
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: blur(24px);
+}
+
+.blobs span {
+  position: absolute;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.blobs span:nth-child(1) {
+  top: -15%;
+  left: -10%;
+  background: #ffb3d0;
+}
+
+.blobs span:nth-child(2) {
+  bottom: -20%;
+  right: -12%;
+  background: #ff9cc2;
+  animation-duration: 28s;
+}
+
+.blobs span:nth-child(3) {
+  top: 30%;
+  left: 40%;
+  background: #ffd6e8;
+  animation-duration: 19s;
+}
+
+@keyframes drift {
+  to {
+    translate: 6vw -4vh;
+    scale: 1.15;
+  }
+}
+
+/* ===== หัวใจลอย ===== */
+#hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.float {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.8;
+  animation: float-up var(--d, 10s) linear forwards, sway 3s ease-in-out infinite;
+}
+
+@keyframes float-up {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    translate: -14px 0;
+  }
+  50% {
+    translate: 14px 0;
+  }
+}
+
+.burst {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 10;
+  font-size: 26px;
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ===== การ์ดกระจก ===== */
+.card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 440px);
+  min-height: min(440px, calc(100dvh - 120px));
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 40px 28px;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  box-shadow:
+    0 30px 80px -20px rgba(196, 36, 94, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  scrollbar-width: none;
+}
+
+.step {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: auto 0;
+}
+
+.step.active {
+  display: flex;
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== ตัวอักษร ===== */
+h1,
+h2 {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0 0.05em 0.1em;
+  background: linear-gradient(90deg, #c4245e, #ff4f8b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 6vw, 2.1rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+}
+
+.sad h1 {
+  background: none;
+  color: #9b3562;
+  animation: shake 0.5s ease;
+}
+
+.hint {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.msg {
+  min-height: 1.5em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+/* ===== ไอคอนกลม ===== */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  font-size: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe1ee);
+  box-shadow:
+    0 16px 30px -12px rgba(196, 36, 94, 0.4),
+    inset 0 0 0 1px #fff;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.icon.wobble {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+
+.icon.tada {
+  animation: tada 1s ease 1;
+}
+
+/* ===== ปุ่ม ===== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #ff9cc2, #ff4f8b);
+  box-shadow: 0 14px 28px -10px rgba(255, 79, 139, 0.65);
+  transition: translate 0.25s ease, box-shadow 0.25s ease, scale 0.3s ease, filter 0.2s ease;
+}
+
+/* แสงวิ่งผ่านปุ่มตอนชี้ */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  translate: -120% 0;
+  transition: translate 0.7s ease;
+}
+
+.btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 18px 34px -10px rgba(255, 79, 139, 0.75);
+}
+
+.btn:hover::after {
+  translate: 120% 0;
+}
+
+.btn:active {
+  translate: 0 1px;
+  filter: brightness(0.96);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--rose-soft);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  translate: none;
+}
+
+/* ปุ่ม "รัก" โตขึ้นทุกครั้งที่กด "ม่ายอ่ะะ" (ใช้ scale แยกจากการลอยตอนชี้) */
+.btn-yes {
+  scale: var(--grow, 1);
+}
+
+.btn-no {
+  min-width: 0;
+  height: auto;
+  padding: 10px 20px;
+  font-size: 20px;
+  color: #9a5a78;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  transition: font-size 0.3s ease, background 0.3s ease;
+}
+
+.btn-no:hover {
+  background: #fff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== แถบความคืบหน้า ===== */
+.progress {
+  width: 100%;
+  max-width: 300px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 3px rgba(196, 36, 94, 0.15);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffb3d0, #ff4f8b);
+  transition: width 0.35s ease;
+}
+
+.fade-msg {
+  min-height: 1.6em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #9b3562;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.fade-msg.show {
+  opacity: 1;
+}
+
+/* ===== ซองจดหมาย ===== */
+.envelope {
+  position: relative;
+  display: block;
+  width: min(250px, 72vw);
+  aspect-ratio: 3 / 2;
+  margin: 28px auto 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  transition: translate 0.3s ease;
+}
+
+#envelope-intro {
+  animation: bob 3s ease-in-out infinite;
+}
+
+#envelope-intro:not(.open):hover {
+  translate: 0 -4px;
+}
+
+#envelope-intro.open {
+  animation: none;
+}
+
+#envelope-gate {
+  pointer-events: none;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffc2dc, #ff8fbb);
+  box-shadow: 0 22px 40px -16px rgba(196, 36, 94, 0.5);
+}
+
+.env-letter {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--rose-deep);
+  font-family: 'Itim', cursive;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: transform 1s ease 0.5s, opacity 0.4s ease 0.5s;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ff9cc2, #ff6fa3);
+  clip-path: polygon(0 38%, 50% 60%, 100% 38%, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 62%;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(135deg, #ffb3d0, #ff8fbb);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.8s ease, z-index 0s linear 0.4s;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 20px;
+  box-shadow: 0 8px 18px -6px rgba(196, 36, 94, 0.55);
+  transition: opacity 0.3s ease, scale 0.3s ease;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .env-letter {
+  opacity: 1;
+  transform: translateY(-32%);
+}
+
+.envelope.open .env-seal {
+  opacity: 0;
+  scale: 0.4;
+}
+
+/* ===== จดหมาย ===== */
+.letter {
+  position: relative;
+  width: 100%;
+  padding: 118px 22px 22px;
+  text-align: left;
+  font-family: 'Itim', cursive;
+  font-size: 1.12rem;
+  line-height: 1.85;
+  color: var(--ink);
+  background: linear-gradient(#fffdfe, #fff5f9);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 1px #ffd9e8,
+    0 18px 36px -18px rgba(196, 36, 94, 0.35);
+}
+
+/* รอยพับรูปตัววีด้านบนกระดาษ */
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 110px;
+  border-radius: 22px 22px 0 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L50 100 L100 0' fill='none' stroke='%23ffb3d0' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+.letter h2 {
+  margin-bottom: 12px;
+  font-family: 'Itim', cursive;
+  font-weight: 400;
+  background: none;
+  color: var(--rose-deep);
+  text-align: left;
+}
+
+.letter p {
+  margin-bottom: 14px;
+}
+
+.letter .sign {
+  margin: 0;
+  text-align: right;
+  font-size: 1.25rem;
+  color: var(--rose-deep);
+}
+
+/* ข้อความในจดหมายค่อย ๆ ปรากฏทีละบรรทัด */
+.letter > * {
+  opacity: 0;
+  animation: fade-up 0.7s ease forwards;
+}
+
+.letter > :nth-child(2) { animation-delay: 0.2s; }
+.letter > :nth-child(3) { animation-delay: 0.4s; }
+.letter > :nth-child(4) { animation-delay: 0.6s; }
+.letter > :nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== ป้ายมุมจอ ===== */
+.chip {
+  position: fixed;
+  z-index: 2;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -10px rgba(196, 36, 94, 0.4);
+  color: #b03060;
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.chip-tl {
+  top: 16px;
+  left: 16px;
+}
+
+.chip-br {
+  bottom: 16px;
+  right: 16px;
+  font-family: 'Itim', cursive;
+  font-size: 1rem;
+}
+
+/* ===== อนิเมชันอื่น ๆ ===== */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes tada {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.2) rotate(-6deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* ===== มือถือ ===== */
+@media (max-width: 380px) {
+  .card {
+    padding: 32px 20px;
+  }
+}
+
+/* ผู้ที่ตั้งค่าลดการเคลื่อนไหว จะเห็นผลลัพธ์สุดท้ายโดยไม่มีอนิเมชัน */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #hearts {
+    display: none;
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💞</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="hearts" aria-hidden="true"></div>
+
+  <main class="card">
+
+    <!-- หน้าเปิดเว็บ -->
+    <section class="step active" id="step-intro">
+      <h2>มีจดหมายยยย</h2>
+      <button type="button" class="envelope" id="envelope-intro" aria-label="เปิดจดหมาย">
+        <span class="env-back"></span>
+        <span class="env-letter">ถึงแฟนสุดที่ร้ากก💗</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">💗</span>
+      </button>
+      <p class="hint">กดเปิดจดหมายก่อนนะ 💌</p>
+    </section>
+
+    <!-- ขั้นที่ 1: ถามว่ารักไหม -->
+    <section class="step" id="step-love">
+      <div class="icon">💕</div>
+      <h1 id="love-title">ร้ากหม้ายยย</h1>
+      <p class="hint">เปิดดาต้าน้าา</p>
+      <div class="row">
+        <button class="btn btn-yes" id="btn-yes">ร้ากกกก</button>
+        <button class="btn btn-no" id="btn-no">ม่ายอ่ะ</button>
+      </div>
+      <button class="btn btn-yes hidden" id="btn-sure">ใช่</button>
+    </section>
+
+    <!-- ขั้นที่ 2: ซองจดหมาย -->
+    <section class="step" id="step-gate">
+      <h2>มีจดหมายถึงเด่กด้วยย</h2>
+      <div class="envelope" id="envelope-gate" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-letter">ถึงอัยเด่กกก💗</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">💗</span>
+      </div>
+      <p class="hint">กดก่อนถึงมานจาเปิดด</p>
+      <button class="btn btn-yes" id="btn-gate">💗</button>
+      <div class="progress"><span id="gate-bar"></span></div>
+      <p class="msg" id="gate-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- ขั้นจดหมาย -->
+    <section class="step" id="step-final">
+      <article class="letter">
+        <h2>ถึงอัยเด่กกก💗</h2>
+        <p>9 เดือนแย้วนะคะ ที่เด่กยุตรงนี้ม่ายปายหน้ายย</p>
+        <p>ขอบคุนนะค่าที่ยุกับป๊านานม่กกก<br/>
+        นานจนนึกว่าฝานเนี่ยย<br/>
+        ขอโทดที่ทามห้ายงอนเยอะมากที่ผ่านมานะคะ<br/>
+        แต่งอนเยอะยังงัยก้จะขอเป้นคนเดียวที่ง้อออ<br/>
+        เพราะว่าคนง้อคนนี้ร้ากมากกก ร้ากสุดๆเยยยย<br/>
+        จิงด้วยย จะเคาท์ดาวแย้วยุกับป๊าทุกปีเยยน้าา<br/>
+        </p>
+        <p>จายุแบบนี้อีกทุกๆปียันวานตายเยยย<br/>
+        แย้วก้ขอบคุนนะคะที่ม่ายทิ้งกานปายหน้ายเยยย<br/>
+        ร้ากหมุอ้วนน้าครับ จุ้บบบๆ😽💕</p>
+        <p class="sign">อัยแว่นเบียวว</p>
+      </article>
+      <button class="btn btn-yes" id="btn-love-back">บอกร้ากกก 💗</button>
+      <p class="fade-msg" id="love-back-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- ขั้นง้อ -->
+    <section class="step" id="step-ngo">
+      <div class="icon wobble">🥹</div>
+      <h2>อื้อ ง้อด้วยครับ</h2>
+      <button class="btn btn-yes" id="btn-ngo">ง้อ🥺</button>
+      <div class="progress"><span id="ngo-bar"></span></div>
+      <p class="msg" id="ngo-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- ขั้นถามว่ายังรักอยู่ไหม -->
+    <section class="step" id="step-ask">
+      <div class="icon">💞</div>
+      <h2>ไม่ร้ากกานแล้วหรอ</h2>
+      <button class="btn btn-yes" id="btn-ask-yes">ร้ากก 💗</button>
+    </section>
+
+    <!-- ขั้นหายงอนแล้ว -->
+    <section class="step" id="step-forgiven">
+      <div class="icon tada">💖</div>
+      <h2>หายงอนล่ะะะ</h2>
+      <button class="btn btn-yes" id="btn-back">กลับไปหน้าเดิม</button>
+    </section>
+
+  </main>
+  <div class="chip chip-br">อัยแว่นเบียววว</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
